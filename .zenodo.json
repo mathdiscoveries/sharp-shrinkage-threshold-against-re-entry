@@ -71,6 +71,21 @@
       "identifier": "arXiv:2611.30214",
       "relation": "references",
       "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/BF01582119",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01584990",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01593769",
+      "relation": "references",
+      "scheme": "doi"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

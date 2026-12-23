@@ -90,10 +90,10 @@ sources:
     authors: ["Thomas Schmelzer"]
     id: "https://arxiv.org/abs/2609.37108"
     type: paper
-    location: "Equation (3)"
+    location: "Equation (3) and Section 8"
     relationship: background
     author_endorsement: n/a
-    note: "Numerical checks of the long-only normalization."
+    note: "Numerical checks of the long-only normalization and observed asset re-entry."
   - title: "Support monotonicity for quadratically regularized optimal transport"
     authors: ["Johannes Wiesel", "Xingyu Xu"]
     id: "https://arxiv.org/abs/2611.30214"
@@ -102,6 +102,30 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Interior support inclusion for smooth transport problems."
+  - title: "On the solution of some (parametric) linear complementarity problems with applications to portfolio selection, structural engineering and actuarial graduation"
+    authors: ["Jong-Shi Pang", "Ikuyo Kaneko", "Wayne P. Hallman"]
+    id: "https://doi.org/10.1007/BF01582119"
+    type: paper
+    location: "Report ADA046395, p. 3, equation (2.1) and journal abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "The report formulates the capped frontier with individual limits. The journal abstract compares algorithms."
+  - title: "Monotone solutions of the parametric linear complementarity problem"
+    authors: ["Richard W. Cottle"]
+    id: "https://doi.org/10.1007/BF01584990"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Asks when all solution coordinates are nondecreasing for every direction and nonnegative starting vector."
+  - title: "On monotonicity in parametric linear complementarity problems"
+    authors: ["Nimrod Megiddo"]
+    id: "https://doi.org/10.1007/BF01593769"
+    type: paper
+    location: "Section 2 and Theorem 4.4"
+    relationship: background
+    author_endorsement: n/a
+    note: "Studies continuous selections and gives a criterion for all directions at a fixed regular pair."
 
 lean:
   version: "leanprover/lean4:v4.35.0"

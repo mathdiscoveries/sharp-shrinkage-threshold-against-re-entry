@@ -76,10 +76,13 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 - Thomas Schmelzer, *[cvxcla](https://doi.org/10.5281/zenodo.22209208)*. Software that computes the entire efficient frontier of one portfolio problem as a finite list of turning points. Only its description was read.
 - Petter Tøndel, Tor Arne Johansen, Alberto Bemporad, *[Further Results on Multiparametric Quadratic Programming](https://doi.org/10.1109/CDC.2003.1273111)*. Concerns the computation of parametric quadratic programs and the handling of degeneracy.
 
-- Thomas Schmelzer, [The Efficient Frontier from a LASSO Solver](https://arxiv.org/abs/2609.37108). Numerical checks of the long-only normalization.
+- Thomas Schmelzer, [The Efficient Frontier from a LASSO Solver](https://arxiv.org/abs/2609.37108). Section 8 reports assets leaving and returning on a long-only frontier.
 - Johannes Wiesel, Xingyu Xu, [Support monotonicity for quadratically regularized optimal transport](https://arxiv.org/abs/2611.30214). Interior support inclusion for smooth transport problems.
+- Jong-Shi Pang, Ikuyo Kaneko, Wayne P. Hallman, [On the solution of some (parametric) linear complementarity problems with applications to portfolio selection, structural engineering and actuarial graduation](https://doi.org/10.1007/BF01582119). The report formulates the capped frontier with individual limits. The journal abstract compares algorithms.
+- Richard W. Cottle, [Monotone solutions of the parametric linear complementarity problem](https://doi.org/10.1007/BF01584990). Asks when all solution coordinates are nondecreasing for every direction and nonnegative starting vector.
+- Nimrod Megiddo, [On monotonicity in parametric linear complementarity problems](https://doi.org/10.1007/BF01593769). Studies continuous selections and gives a criterion for all directions at a fixed regular pair.
 
-That an asset can leave the frontier and return is known. None of the works above states a uniform shrinkage threshold.
+The cited passages concern individual paths, fixed matrices or monotone coordinates. Here the threshold is uniform over correlation matrices.
 
 ## Verification
 
