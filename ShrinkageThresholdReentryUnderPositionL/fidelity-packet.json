@@ -1,0 +1,482 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.Feas",
+      "type": "{n : ℕ} → ℝ → (Fin n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (c : ℝ) (w : Fin n → ℝ) => ∑ j : Fin n, w j = 1 ∧ ∀ (j : Fin n), 0 ≤ w j ∧ w j ≤ c"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.IsCorr",
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin n) ℝ → Prop",
+      "value": "fun {n : ℕ} (R : Matrix (Fin n) (Fin n) ℝ) => R.PosSemidef ∧ ∀ (j : Fin n), R j j = 1"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.IsOpt",
+      "type": "{n : ℕ} → ℝ → Matrix (Fin n) (Fin n) ℝ → (Fin n → ℝ) → ℝ → (Fin n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (c : ℝ) (S : Matrix (Fin n) (Fin n) ℝ) (μ : Fin n → ℝ) (t : ℝ) (w : Fin n → ℝ) =>\n  ShrinkageThresholdReentryUnderPositionL.Feas c w ∧\n    ∀ (v : Fin n → ℝ),\n      ShrinkageThresholdReentryUnderPositionL.Feas c v →\n        ShrinkageThresholdReentryUnderPositionL.obj S μ t v ≤ ShrinkageThresholdReentryUnderPositionL.obj S μ t w"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.Safe",
+      "type": "ℕ → ℝ → ℝ → Prop",
+      "value": "fun (n : ℕ) (c δ : ℝ) =>\n  ∀ (R : Matrix (Fin n) (Fin n) ℝ),\n    ShrinkageThresholdReentryUnderPositionL.IsCorr R →\n      ∀ (μ : Fin n → ℝ) (i : Fin n) (t₁ t₂ t₃ : ℝ) (w₁ w₂ w₃ : Fin n → ℝ),\n        0 < t₁ →\n          t₁ < t₂ →\n            t₂ < t₃ →\n              ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t₁\n                  w₁ →\n                ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ\n                    t₂ w₂ →\n                  ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ\n                      t₃ w₃ →\n                    ¬(0 < w₁ i ∧ w₂ i = 0 ∧ 0 < w₃ i)"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.Shrunk",
+      "type": "{n : ℕ} → ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ",
+      "value": "fun {n : ℕ} (δ : ℝ) (R : Matrix (Fin n) (Fin n) ℝ) => δ • 1 + (1 - δ) • R"
+    },
+    {
+      "equations": [
+        {
+          "name": "ShrinkageThresholdReentryUnderPositionL.Theta.eq_1",
+          "statement": "∀ (n : ℕ) (c : ℝ), ShrinkageThresholdReentryUnderPositionL.Theta n c = if ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 4 ∨ ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 3 then ShrinkageThresholdReentryUnderPositionL.numOther n c * (2 / ShrinkageThresholdReentryUnderPositionL.residual c - 4) else if 2 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c then ShrinkageThresholdReentryUnderPositionL.numOther n c / (4 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2) else (1 - ShrinkageThresholdReentryUnderPositionL.residual c) ^ 2 / (2 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.Theta",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c : ℝ) =>\n  if\n      ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 4 ∨\n        ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧\n          ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 3 then\n    ShrinkageThresholdReentryUnderPositionL.numOther n c * (2 / ShrinkageThresholdReentryUnderPositionL.residual c - 4)\n  else\n    if 2 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c then\n      ShrinkageThresholdReentryUnderPositionL.numOther n c /\n        (4 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2)\n    else\n      (1 - ShrinkageThresholdReentryUnderPositionL.residual c) ^ 2 /\n        (2 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.VanishesOnlyAt",
+      "type": "{n : ℕ} → ℝ → Matrix (Fin n) (Fin n) ℝ → (Fin n → ℝ) → Fin n → ℝ → Prop",
+      "value": "fun {n : ℕ} (c : ℝ) (S : Matrix (Fin n) (Fin n) ℝ) (μ : Fin n → ℝ) (i : Fin n) (s : ℝ) =>\n  0 < s ∧\n    (∃ (w : Fin n → ℝ), ShrinkageThresholdReentryUnderPositionL.IsOpt c S μ s w ∧ w i = 0) ∧\n      ∀ (t : ℝ), 0 < t → t ≠ s → ∃ (w : Fin n → ℝ), ShrinkageThresholdReentryUnderPositionL.IsOpt c S μ t w ∧ 0 < w i"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.heldTimes",
+      "type": "{n : ℕ} → ℝ → Matrix (Fin n) (Fin n) ℝ → (Fin n → ℝ) → Fin n → Set ℝ",
+      "value": "fun {n : ℕ} (c : ℝ) (S : Matrix (Fin n) (Fin n) ℝ) (μ : Fin n → ℝ) (i : Fin n) =>\n  {t : ℝ | 0 < t ∧ ∃ (w : Fin n → ℝ), ShrinkageThresholdReentryUnderPositionL.IsOpt c S μ t w ∧ 0 < w i}"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.numCapped",
+      "type": "ℝ → ℤ",
+      "value": "fun (c : ℝ) => ⌈1 / c⌉ - 1"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.numOther",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c : ℝ) => ↑n - 1 - ↑(ShrinkageThresholdReentryUnderPositionL.numCapped c)",
+      "value_typed": "fun (n : ℕ) (c : ℝ) => (↑n : ℝ) - 1 - (↑(ShrinkageThresholdReentryUnderPositionL.numCapped c) : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ShrinkageThresholdReentryUnderPositionL.obj.eq_1",
+          "statement": "∀ {n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) (μ : Fin n → ℝ) (t : ℝ) (w : Fin n → ℝ), ShrinkageThresholdReentryUnderPositionL.obj S μ t w = t * μ ⬝ᵥ w - 1 / 2 * w ⬝ᵥ S.mulVec w"
+        }
+      ],
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.obj",
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin n) ℝ → (Fin n → ℝ) → ℝ → (Fin n → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (S : Matrix (Fin n) (Fin n) ℝ) (μ : Fin n → ℝ) (t : ℝ) (w : Fin n → ℝ) =>\n  t * μ ⬝ᵥ w - 1 / 2 * w ⬝ᵥ S.mulVec w"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.odds",
+      "type": "ℝ → ℝ",
+      "value": "fun (δ : ℝ) => δ / (1 - δ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.oneCorr",
+      "type": "(n : ℕ) → ℝ → Matrix (Fin n) (Fin n) ℝ",
+      "value": "fun (n : ℕ) (c : ℝ) =>\n  Matrix.of fun (i j : Fin n) =>\n    if i = j then 1\n    else\n      if\n          ↑↑i ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c ∧\n            ↑↑j ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c then\n        1\n      else\n        if\n            ↑↑i ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c ∨\n              ↑↑j ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c then\n          ShrinkageThresholdReentryUnderPositionL.oneCos n c\n        else\n          ShrinkageThresholdReentryUnderPositionL.oneCos n c ^ 2 -\n            (1 - ShrinkageThresholdReentryUnderPositionL.oneCos n c ^ 2) /\n              (ShrinkageThresholdReentryUnderPositionL.numOther n c - 1)",
+      "value_typed": "fun (n : ℕ) (c : ℝ) =>\n  (Matrix.of : (Fin n → Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ) fun (i j : Fin n) =>\n    if i = j then 1\n    else\n      if\n          (↑(↑i : ℕ) : ℤ) ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c ∧\n            (↑(↑j : ℕ) : ℤ) ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c then\n        1\n      else\n        if\n            (↑(↑i : ℕ) : ℤ) ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c ∨\n              (↑(↑j : ℕ) : ℤ) ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c then\n          ShrinkageThresholdReentryUnderPositionL.oneCos n c\n        else\n          ShrinkageThresholdReentryUnderPositionL.oneCos n c ^ 2 -\n            (1 - ShrinkageThresholdReentryUnderPositionL.oneCos n c ^ 2) /\n              (ShrinkageThresholdReentryUnderPositionL.numOther n c - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.oneCos",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c : ℝ) =>\n  if ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 then -1\n  else\n    max (-1)\n      ((2 * ShrinkageThresholdReentryUnderPositionL.residual c - 1) /\n        (2 * ShrinkageThresholdReentryUnderPositionL.residual c))"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.oneGain",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c θ : ℝ) =>\n  (1 - ShrinkageThresholdReentryUnderPositionL.residual c +\n        ShrinkageThresholdReentryUnderPositionL.residual c * ShrinkageThresholdReentryUnderPositionL.oneCos n c) *\n      (1 - ShrinkageThresholdReentryUnderPositionL.oneCos n c) -\n    θ * ShrinkageThresholdReentryUnderPositionL.residual c / ShrinkageThresholdReentryUnderPositionL.numOther n c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.oneReturns",
+      "type": "(n : ℕ) → ℝ → ℝ → Fin n → ℝ",
+      "value": "fun (n : ℕ) (c θ : ℝ) (j : Fin n) =>\n  if ↑j = 0 then\n    ShrinkageThresholdReentryUnderPositionL.oneGain n c θ /\n      (ShrinkageThresholdReentryUnderPositionL.oneGain n c θ + θ * c)\n  else if ↑↑j ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c then 1 else 0",
+      "value_typed": "fun (n : ℕ) (c θ : ℝ) (j : Fin n) =>\n  if (↑j : ℕ) = 0 then\n    ShrinkageThresholdReentryUnderPositionL.oneGain n c θ /\n      (ShrinkageThresholdReentryUnderPositionL.oneGain n c θ + θ * c)\n  else if (↑(↑j : ℕ) : ℤ) ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.oneTime",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c θ : ℝ) => (ShrinkageThresholdReentryUnderPositionL.oneGain n c θ + θ * c) / (1 + θ)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.residual",
+      "type": "ℝ → ℝ",
+      "value": "fun (c : ℝ) => 1 - ↑(ShrinkageThresholdReentryUnderPositionL.numCapped c) * c",
+      "value_typed": "fun (c : ℝ) => 1 - (↑(ShrinkageThresholdReentryUnderPositionL.numCapped c) : ℝ) * c"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.twoCorr",
+      "type": "ℝ → Matrix (Fin 3) (Fin 3) ℝ",
+      "value": "fun (c : ℝ) =>\n  !![1, ShrinkageThresholdReentryUnderPositionL.twoCos c, 1 - 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c ^ 2;\n    ShrinkageThresholdReentryUnderPositionL.twoCos c, 1, -ShrinkageThresholdReentryUnderPositionL.twoCos c;\n    1 - 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c ^ 2, -ShrinkageThresholdReentryUnderPositionL.twoCos c, 1]"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.twoCos",
+      "type": "ℝ → ℝ",
+      "value": "fun (c : ℝ) => c / (2 * (1 - c))"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.twoGain",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (c θ : ℝ) => (1 - c) * (2 * ShrinkageThresholdReentryUnderPositionL.twoCos c ^ 2 - θ)"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.twoReturns",
+      "type": "ℝ → ℝ → Fin 3 → ℝ",
+      "value": "fun (c θ : ℝ) =>\n  ![ShrinkageThresholdReentryUnderPositionL.twoGain c θ / ShrinkageThresholdReentryUnderPositionL.twoScale c θ, 1, 0]"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.twoScale",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (c θ : ℝ) => (2 * c - 1) * (1 + ShrinkageThresholdReentryUnderPositionL.twoCos c + θ)"
+    },
+    {
+      "kind": "def",
+      "name": "ShrinkageThresholdReentryUnderPositionL.twoTime",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (c θ : ℝ) => ShrinkageThresholdReentryUnderPositionL.twoScale c θ / (1 + θ)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.Theta",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.four_asset_instance",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.large_limits",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.numCapped",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.obj",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.odds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCorr",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneGain",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneReturns",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneTime",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.one_way_exit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.parameter_ranges",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.residual",
+      "details": [
+        "residual"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.theta_cases",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.three_asset_instance",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.twoCos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.twoReturns",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.twoTime",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.witness_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.witness_two",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes",
+      "statement": "∀ (δ : ℝ), 0 < δ → δ ≤ 1 → ∀ (R : Matrix (Fin 3) (Fin 3) ℝ), ShrinkageThresholdReentryUnderPositionL.IsCorr R → ∀ (μ : Fin 3 → ℝ) (i : Fin 3), ShrinkageThresholdReentryUnderPositionL.heldTimes (1 / 2) (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ i = ∅ ∨ (∃ (b : ℝ), 0 < b ∧ ShrinkageThresholdReentryUnderPositionL.heldTimes (1 / 2) (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ i = Set.Ioo 0 b) ∨ ∃ (a : ℝ), 0 ≤ a ∧ ShrinkageThresholdReentryUnderPositionL.heldTimes (1 / 2) (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ i = Set.Ioi a",
+      "statement_sha256": "3a57a724d20f1a75bc9884da1c78c0de5289af8be90750e4697624bd386ee830"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / (↑n - 1) ≤ c → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 → ∀ (R : Matrix (Fin n) (Fin n) ℝ), ShrinkageThresholdReentryUnderPositionL.IsCorr R → ∀ (μ : Fin n → ℝ) (t : ℝ), (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R).PosDef ∧ ∃! w : Fin n → ℝ, ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t w",
+      "statement_sha256": "ef89f43927e0459415978cc6ed330e16b386f3d97f3aafbd393fa6db30a97605",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / ((↑n : ℝ) - 1) ≤ c → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 → ∀ (R : Matrix (Fin n) (Fin n) ℝ), ShrinkageThresholdReentryUnderPositionL.IsCorr R → ∀ (μ : Fin n → ℝ) (t : ℝ), (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R).PosDef ∧ ∃! w : Fin n → ℝ, ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t w"
+    },
+    {
+      "name": "ShrinkageThresholdReentryUnderPositionL.four_asset_instance",
+      "statement": "(ShrinkageThresholdReentryUnderPositionL.numCapped (1 / 2) = 1 ∧ ShrinkageThresholdReentryUnderPositionL.residual (1 / 2) = 1 / 2 ∧ ShrinkageThresholdReentryUnderPositionL.numOther 4 (1 / 2) = 2 ∧ ShrinkageThresholdReentryUnderPositionL.Theta 4 (1 / 2) = 2 ∧ ShrinkageThresholdReentryUnderPositionL.Theta 4 (1 / 2) / (1 + ShrinkageThresholdReentryUnderPositionL.Theta 4 (1 / 2)) = 2 / 3) ∧ ShrinkageThresholdReentryUnderPositionL.IsCorr !![1, 1, 0, 0; 1, 1, 0, 0; 0, 0, 1, -1; 0, 0, -1, 1] ∧ ShrinkageThresholdReentryUnderPositionL.IsOpt (1 / 2) (ShrinkageThresholdReentryUnderPositionL.Shrunk (1 / 2) !![1, 1, 0, 0; 1, 1, 0, 0; 0, 0, 1, -1; 0, 0, -1, 1]) ![1 / 3, 1, 0, 0] (1 / 4) ![1 / 24, 3 / 8, 7 / 24, 7 / 24] ∧ ShrinkageThresholdReentryUnderPositionL.IsOpt (1 / 2) (ShrinkageThresholdReentryUnderPositionL.Shrunk (1 / 2) !![1, 1, 0, 0; 1, 1, 0, 0; 0, 0, 1, -1; 0, 0, -1, 1]) ![1 / 3, 1, 0, 0] (3 / 8) ![0, 1 / 2, 1 / 4, 1 / 4] ∧ ShrinkageThresholdReentryUnderPositionL.IsOpt (1 / 2) (ShrinkageThresholdReentryUnderPositionL.Shrunk (1 / 2) !![1, 1, 0, 0; 1, 1, 0, 0; 0, 0, 1, -1; 0, 0, -1, 1]) ![1 / 3, 1, 0, 0] (1 / 2) ![1 / 30, 1 / 2, 7 / 30, 7 / 30] ∧ ¬ShrinkageThresholdReentryUnderPositionL.Safe 4 (1 / 2) (1 / 2)",
+      "statement_sha256": "469800ee5c47fe70cde6a20fb704dff943eb43488f4e3cfdb42b3093e7d74113"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.large_limits",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 3 / 4 ≤ c → c < 1 → ShrinkageThresholdReentryUnderPositionL.Theta n c = (↑n - 2) * (4 * c - 2) / (1 - c) ∧ ShrinkageThresholdReentryUnderPositionL.Safe n c 1 ∧ ∀ (δ : ℝ), 0 < δ → δ < 1 → (ShrinkageThresholdReentryUnderPositionL.Safe n c δ ↔ (↑n - 2) * (4 * c - 2) / (1 - c) ≤ δ / (1 - δ))",
+      "statement_sha256": "210be17c1dec3cad12ea2fc5237659f9cd06a53cf2f1eddd47140fd9e0f06869",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 3 / 4 ≤ c → c < 1 → ShrinkageThresholdReentryUnderPositionL.Theta n c = ((↑n : ℝ) - 2) * (4 * c - 2) / (1 - c) ∧ ShrinkageThresholdReentryUnderPositionL.Safe n c 1 ∧ ∀ (δ : ℝ), 0 < δ → δ < 1 → (ShrinkageThresholdReentryUnderPositionL.Safe n c δ ↔ ((↑n : ℝ) - 2) * (4 * c - 2) / (1 - c) ≤ δ / (1 - δ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+      "statement": "∀ (n : ℕ), 3 ≤ n → (∀ (c : ℝ), 1 / (↑n - 1) ≤ c → c < 1 → ¬(n = 3 ∧ c = 1 / 2) → IsLeast {δ : ℝ | 0 < δ ∧ δ ≤ 1 ∧ ShrinkageThresholdReentryUnderPositionL.Safe n c δ} (ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c))) ∧ Filter.Tendsto (fun (c : ℝ) => sInf {δ : ℝ | 0 < δ ∧ δ ≤ 1 ∧ ShrinkageThresholdReentryUnderPositionL.Safe n c δ}) (nhdsWithin 1 (Set.Iio 1)) (nhds 1)",
+      "statement_sha256": "c834639c138769501f5556a27c59a0ca2d447a34f62b2f382ac79d129e347ee9",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → (∀ (c : ℝ), 1 / ((↑n : ℝ) - 1) ≤ c → c < 1 → ¬(n = 3 ∧ c = 1 / 2) → IsLeast {δ : ℝ | 0 < δ ∧ δ ≤ 1 ∧ ShrinkageThresholdReentryUnderPositionL.Safe n c δ} (ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c))) ∧ Filter.Tendsto (fun (c : ℝ) => sInf {δ : ℝ | 0 < δ ∧ δ ≤ 1 ∧ ShrinkageThresholdReentryUnderPositionL.Safe n c δ}) (nhdsWithin 1 (Set.Iio 1)) (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.one_way_exit",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / (↑n - 1) ≤ c → c < 1 → ¬(n = 3 ∧ c = 1 / 2) → ∀ (δ : ℝ), ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c) ≤ δ → δ ≤ 1 → ∀ (R : Matrix (Fin n) (Fin n) ℝ), ShrinkageThresholdReentryUnderPositionL.IsCorr R → ∀ (μ : Fin n → ℝ) (i : Fin n) (t₀ t : ℝ), 0 < t₀ → t₀ ≤ t → ∀ (w₀ w : Fin n → ℝ), ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t₀ w₀ → ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t w → w₀ i = 0 → w i = 0",
+      "statement_sha256": "c9b789883c4532f998ef19ca97c6d11749d71d2f2afff90773c5ca9e515cf268",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / ((↑n : ℝ) - 1) ≤ c → c < 1 → ¬(n = 3 ∧ c = 1 / 2) → ∀ (δ : ℝ), ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c) ≤ δ → δ ≤ 1 → ∀ (R : Matrix (Fin n) (Fin n) ℝ), ShrinkageThresholdReentryUnderPositionL.IsCorr R → ∀ (μ : Fin n → ℝ) (i : Fin n) (t₀ t : ℝ), 0 < t₀ → t₀ ≤ t → ∀ (w₀ w : Fin n → ℝ), ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t₀ w₀ → ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t w → w₀ i = 0 → w i = 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.parameter_ranges",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / (↑n - 1) ≤ c → c < 1 → 1 ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c ∧ 0 < ShrinkageThresholdReentryUnderPositionL.residual c ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ c ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 2 ∧ 1 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c",
+      "statement_sha256": "e80eb9408525f3c9772aab48ff67c907b2f0ed2b50df2d9adb655b2f935fc4f5",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / ((↑n : ℝ) - 1) ≤ c → c < 1 → 1 ≤ ShrinkageThresholdReentryUnderPositionL.numCapped c ∧ 0 < ShrinkageThresholdReentryUnderPositionL.residual c ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ c ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 2 ∧ 1 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / (↑n - 1) ≤ c → c < 1 → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 → (¬(n = 3 ∧ c = 1 / 2) → (ShrinkageThresholdReentryUnderPositionL.Safe n c δ ↔ ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c) ≤ δ)) ∧ (n = 3 ∧ c = 1 / 2 → ShrinkageThresholdReentryUnderPositionL.Safe n c δ) ∧ (3 / 4 ≤ c → (ShrinkageThresholdReentryUnderPositionL.Safe n c δ ↔ δ = 1 ∨ (↑n - 2) * (4 * c - 2) / (1 - c) ≤ δ / (1 - δ)))",
+      "statement_sha256": "c488a56cb5b29a6ef21bfa50a220bfbc37fb116ba38670d1dd626d89d1df4eaa",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / ((↑n : ℝ) - 1) ≤ c → c < 1 → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 → (¬(n = 3 ∧ c = 1 / 2) → (ShrinkageThresholdReentryUnderPositionL.Safe n c δ ↔ ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c) ≤ δ)) ∧ (n = 3 ∧ c = 1 / 2 → ShrinkageThresholdReentryUnderPositionL.Safe n c δ) ∧ (3 / 4 ≤ c → (ShrinkageThresholdReentryUnderPositionL.Safe n c δ ↔ δ = 1 ∨ ((↑n : ℝ) - 2) * (4 * c - 2) / (1 - c) ≤ δ / (1 - δ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.theta_cases",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / (↑n - 1) ≤ c → c < 1 → 0 < ShrinkageThresholdReentryUnderPositionL.Theta n c ∧ ((ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 4 ∨ ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 3) ∨ 2 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c ∧ 1 / 4 < ShrinkageThresholdReentryUnderPositionL.residual c ∨ ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ 1 / 3 < ShrinkageThresholdReentryUnderPositionL.residual c) ∧ (ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 4 ∨ ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 3 → ShrinkageThresholdReentryUnderPositionL.Theta n c = ShrinkageThresholdReentryUnderPositionL.numOther n c * (2 / ShrinkageThresholdReentryUnderPositionL.residual c - 4)) ∧ (2 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c ∧ 1 / 4 < ShrinkageThresholdReentryUnderPositionL.residual c → ShrinkageThresholdReentryUnderPositionL.Theta n c = ShrinkageThresholdReentryUnderPositionL.numOther n c / (4 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2)) ∧ (ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ 1 / 3 < ShrinkageThresholdReentryUnderPositionL.residual c → ShrinkageThresholdReentryUnderPositionL.Theta n c = (1 - ShrinkageThresholdReentryUnderPositionL.residual c) ^ 2 / (2 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2) ∧ n = 3 ∧ 1 / 2 ≤ c ∧ c < 2 / 3)",
+      "statement_sha256": "8ff03c9c380a9d31b730bfdcbae39cb66a41a5e13c85abb56e0fb8d3db4f2c03",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (c : ℝ), 1 / ((↑n : ℝ) - 1) ≤ c → c < 1 → 0 < ShrinkageThresholdReentryUnderPositionL.Theta n c ∧ ((ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 4 ∨ ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 3) ∨ 2 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c ∧ 1 / 4 < ShrinkageThresholdReentryUnderPositionL.residual c ∨ ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ 1 / 3 < ShrinkageThresholdReentryUnderPositionL.residual c) ∧ (ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 4 ∨ ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ ShrinkageThresholdReentryUnderPositionL.residual c ≤ 1 / 3 → ShrinkageThresholdReentryUnderPositionL.Theta n c = ShrinkageThresholdReentryUnderPositionL.numOther n c * (2 / ShrinkageThresholdReentryUnderPositionL.residual c - 4)) ∧ (2 ≤ ShrinkageThresholdReentryUnderPositionL.numOther n c ∧ 1 / 4 < ShrinkageThresholdReentryUnderPositionL.residual c → ShrinkageThresholdReentryUnderPositionL.Theta n c = ShrinkageThresholdReentryUnderPositionL.numOther n c / (4 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2)) ∧ (ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ 1 / 3 < ShrinkageThresholdReentryUnderPositionL.residual c → ShrinkageThresholdReentryUnderPositionL.Theta n c = (1 - ShrinkageThresholdReentryUnderPositionL.residual c) ^ 2 / (2 * ShrinkageThresholdReentryUnderPositionL.residual c ^ 2) ∧ n = 3 ∧ 1 / 2 ≤ c ∧ c < 2 / 3)"
+    },
+    {
+      "name": "ShrinkageThresholdReentryUnderPositionL.three_asset_instance",
+      "statement": "ShrinkageThresholdReentryUnderPositionL.Theta 3 (3 / 4) / (1 + ShrinkageThresholdReentryUnderPositionL.Theta 3 (3 / 4)) = 4 / 5 ∧ ShrinkageThresholdReentryUnderPositionL.IsCorr !![1, 1, -1; 1, 1, -1; -1, -1, 1] ∧ ShrinkageThresholdReentryUnderPositionL.Shrunk (3 / 4) !![1, 1, -1; 1, 1, -1; -1, -1, 1] = !![1, 1 / 4, -1 / 4; 1 / 4, 1, -1 / 4; -1 / 4, -1 / 4, 1] ∧ ShrinkageThresholdReentryUnderPositionL.IsOpt (3 / 4) !![1, 1 / 4, -1 / 4; 1 / 4, 1, -1 / 4; -1 / 4, -1 / 4, 1] ![0, 12, -1] (1 / 40) ![23 / 170, 91 / 170, 28 / 85] ∧ ShrinkageThresholdReentryUnderPositionL.IsOpt (3 / 4) !![1, 1 / 4, -1 / 4; 1 / 4, 1, -1 / 4; -1 / 4, -1 / 4, 1] ![0, 12, -1] (1 / 20) ![0, 3 / 4, 1 / 4] ∧ ShrinkageThresholdReentryUnderPositionL.IsOpt (3 / 4) !![1, 1 / 4, -1 / 4; 1 / 4, 1, -1 / 4; -1 / 4, -1 / 4, 1] ![0, 12, -1] (3 / 40) ![1 / 200, 3 / 4, 49 / 200] ∧ ¬ShrinkageThresholdReentryUnderPositionL.Safe 3 (3 / 4) (3 / 4)",
+      "statement_sha256": "6924f87543464a0da5c866e16539729fdcf9b05a523d212ea82dcbe663ad14ef"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ShrinkageThresholdReentryUnderPositionL.witness_one",
+      "statement": "∀ (n : ℕ) (hn : 3 ≤ n) (c : ℝ), 1 / (↑n - 1) ≤ c → c < 1 → ¬(ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ 1 / 3 < ShrinkageThresholdReentryUnderPositionL.residual c) → ∀ (δ : ℝ), 0 < δ → δ < ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c) → ShrinkageThresholdReentryUnderPositionL.IsCorr (ShrinkageThresholdReentryUnderPositionL.oneCorr n c) ∧ ShrinkageThresholdReentryUnderPositionL.VanishesOnlyAt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ (ShrinkageThresholdReentryUnderPositionL.oneCorr n c)) (ShrinkageThresholdReentryUnderPositionL.oneReturns n c (ShrinkageThresholdReentryUnderPositionL.odds δ)) ⟨0, ⋯⟩ (ShrinkageThresholdReentryUnderPositionL.oneTime n c (ShrinkageThresholdReentryUnderPositionL.odds δ))",
+      "statement_sha256": "6c679f777f24c139eeb8f700affe28b290c379f71e27ab4dfa4561a58d2fc944",
+      "statement_typed": "∀ (n : ℕ) (hn : 3 ≤ n) (c : ℝ), 1 / ((↑n : ℝ) - 1) ≤ c → c < 1 → ¬(ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ 1 / 3 < ShrinkageThresholdReentryUnderPositionL.residual c) → ∀ (δ : ℝ), 0 < δ → δ < ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c) → ShrinkageThresholdReentryUnderPositionL.IsCorr (ShrinkageThresholdReentryUnderPositionL.oneCorr n c) ∧ ShrinkageThresholdReentryUnderPositionL.VanishesOnlyAt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ (ShrinkageThresholdReentryUnderPositionL.oneCorr n c)) (ShrinkageThresholdReentryUnderPositionL.oneReturns n c (ShrinkageThresholdReentryUnderPositionL.odds δ)) ⟨0, ⋯⟩ (ShrinkageThresholdReentryUnderPositionL.oneTime n c (ShrinkageThresholdReentryUnderPositionL.odds δ))"
+    },
+    {
+      "name": "ShrinkageThresholdReentryUnderPositionL.witness_two",
+      "statement": "∀ (c : ℝ), 1 / 2 < c → c < 2 / 3 → ∀ (δ : ℝ), 0 < δ → δ < ShrinkageThresholdReentryUnderPositionL.Theta 3 c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta 3 c) → (1 / 2 < ShrinkageThresholdReentryUnderPositionL.twoCos c ∧ ShrinkageThresholdReentryUnderPositionL.twoCos c < 1 ∧ ShrinkageThresholdReentryUnderPositionL.Theta 3 c = 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c ^ 2 ∧ 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c * (1 - ShrinkageThresholdReentryUnderPositionL.twoCos c) < 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c ^ 2) ∧ (2 * ShrinkageThresholdReentryUnderPositionL.twoCos c * (1 - ShrinkageThresholdReentryUnderPositionL.twoCos c) < ShrinkageThresholdReentryUnderPositionL.odds δ → ShrinkageThresholdReentryUnderPositionL.IsCorr (ShrinkageThresholdReentryUnderPositionL.twoCorr c) ∧ ShrinkageThresholdReentryUnderPositionL.VanishesOnlyAt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ (ShrinkageThresholdReentryUnderPositionL.twoCorr c)) (ShrinkageThresholdReentryUnderPositionL.twoReturns c (ShrinkageThresholdReentryUnderPositionL.odds δ)) 0 (ShrinkageThresholdReentryUnderPositionL.twoTime c (ShrinkageThresholdReentryUnderPositionL.odds δ))) ∧ (ShrinkageThresholdReentryUnderPositionL.odds δ ≤ 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c * (1 - ShrinkageThresholdReentryUnderPositionL.twoCos c) → ∀ (θ' : ℝ), 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c * (1 - ShrinkageThresholdReentryUnderPositionL.twoCos c) < θ' → θ' < 2 * ShrinkageThresholdReentryUnderPositionL.twoCos c ^ 2 → ShrinkageThresholdReentryUnderPositionL.IsCorr (ShrinkageThresholdReentryUnderPositionL.Shrunk ((θ' - ShrinkageThresholdReentryUnderPositionL.odds δ) / (1 + θ')) (ShrinkageThresholdReentryUnderPositionL.twoCorr c)) ∧ ShrinkageThresholdReentryUnderPositionL.VanishesOnlyAt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ (ShrinkageThresholdReentryUnderPositionL.Shrunk ((θ' - ShrinkageThresholdReentryUnderPositionL.odds δ) / (1 + θ')) (ShrinkageThresholdReentryUnderPositionL.twoCorr c))) (ShrinkageThresholdReentryUnderPositionL.twoReturns c θ') 0 (ShrinkageThresholdReentryUnderPositionL.twoTime c θ'))",
+      "statement_sha256": "56b4a44d53b93ff2d6b5c3e0cc19a2937d7495d15009e8e6c21c6de673a4ffd9"
+    }
+  ]
+}

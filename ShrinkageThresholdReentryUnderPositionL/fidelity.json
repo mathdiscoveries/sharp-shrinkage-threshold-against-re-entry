@@ -1,0 +1,625 @@
+{
+  "schema_version": 2,
+  "discipline": "econ-finance",
+  "sources_sha256": "a323cb9769d56d964df900813525978883f5235eb716462b67cd287de6621720",
+  "scope": {
+    "axiom_reports": 213,
+    "specification_definitions": 27,
+    "compared_theorems": 12,
+    "supporting": 201,
+    "note": "Verify.lean queries 213 theorem names, including 12 compared and 201 supporting reports. Of the latter, 71 are in Sanity and 130 are other supporting theorems. The comparator checks 27 definition entries. The packet exposes 24 authored model definitions. Definition bodies and generated helpers do not each have a standalone #print axioms query."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "\"For a correlation matrix R and 0 < delta <= 1 let S = delta I + (1-delta) R, which\nis positive definite.\" \"For mu in R^n and t > 0 let w(t) be the unique maximizer of t mu^T w - (1/2) w^T S w over all w\nwith w_1 + ... + w_n = 1 and 0 <= w_j <= c for every j.\"",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt",
+      "lean_statement_sha256": "ef89f43927e0459415978cc6ed330e16b386f3d97f3aafbd393fa6db30a97605",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.existsUnique_isOpt_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For n >= 3 and 1/(n-1) <= c < 1, the numbers m = ceil(1/c) - 1, r = 1 - mc and f = n - 1 - m satisfy m >= 1, 0 < r <= c, r <= 1/2 and f >= 1.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.parameter_ranges",
+      "lean_statement_sha256": "e80eb9408525f3c9772aab48ff67c907b2f0ed2b50df2d9adb655b2f935fc4f5",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.parameter_ranges_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "informal_statement": "\"(a) f(2/r - 4), if r <= 1/4, or if f = 1 and r <= 1/3; (b) f/(4r^2), if f >= 2 and\nr > 1/4; (c) (1-r)^2/(2r^2), if f = 1 and r > 1/3 (this forces n = 3 and 1/2 <= c < 2/3).\" Also \"Then Theta > 0\" from\npart 1.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.theta_cases",
+      "lean_statement_sha256": "8ff03c9c380a9d31b730bfdcbae39cb66a41a5e13c85abb56e0fb8d3db4f2c03",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.theta_cases_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "informal_statement": "\"Let (n,c) be in the range above with (n,c) != (3,1/2). Then Theta > 0,\nand delta in (0,1] is safe for (n,c) if and only if delta >= Theta/(1+Theta).\" \"For (n,c) = (3,1/2) every delta in (0,1]\nis safe.\" \"For 3/4 <= c < 1 and 0 < delta < 1, delta is safe if and only if delta/(1-delta) >= (n-2)(4c-2)/(1-c);\ndelta = 1 is safe.\"",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold",
+      "lean_statement_sha256": "c488a56cb5b29a6ef21bfa50a220bfbc37fb116ba38670d1dd626d89d1df4eaa",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.reentry_shrinkage_threshold_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For 3/4 <= c < 1 and 0 < delta < 1, delta is safe if and only if\ndelta/(1-delta) >= (n-2)(4c-2)/(1-c); delta = 1 is safe.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.large_limits",
+      "lean_statement_sha256": "210be17c1dec3cad12ea2fc5237659f9cd06a53cf2f1eddd47140fd9e0f06869",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.large_limits_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "informal_statement": "In particular, for fixed n the least safe delta tends to 1 as c -> 1.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+      "lean_statement_sha256": "c834639c138769501f5556a27c59a0ca2d447a34f62b2f382ac79d129e347ee9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.least_safe_shrinkage_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "informal_statement": "If (n,c) != (3,1/2) and delta >= Theta/(1+Theta), then for all R, mu and i: w_i(t0) = 0 for\nsome t0 > 0 implies w_i(t) = 0 for all t >= t0.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.one_way_exit",
+      "lean_statement_sha256": "c9b789883c4532f998ef19ca97c6d11749d71d2f2afff90773c5ca9e515cf268",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.one_way_exit_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "informal_statement": "If (n,c) = (3,1/2), then for every delta, R, mu and i the set {t > 0 : w_i(t) > 0} is\nempty, an interval with left end 0, or an interval unbounded to the right.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes",
+      "lean_statement_sha256": "3a57a724d20f1a75bc9884da1c78c0de5289af8be90750e4697624bd386ee830",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.exceptional_heldTimes_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "informal_statement": "Let (n,c) != (3,1/2), 0 < delta < Theta/(1+Theta) and theta = delta/(1-delta). In each case\nbelow R is a correlation matrix, t* > 0, w_1(t*) = 0, and w_1(t) > 0 for every t > 0 with t != t*. W1: all (n,c) not in\ncase (c).",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.witness_one",
+      "lean_statement_sha256": "6c679f777f24c139eeb8f700affe28b290c379f71e27ab4dfa4561a58d2fc944",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.witness_one_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "informal_statement": "W2: case (c) with c > 1/2 (n = 3, 1/2 < c < 2/3, r = 1-c). Put a = c/(2r), so that\n1/2 < a < 1 and Theta = 2a^2. Suppose first that theta > 2a(1-a). ... If theta <= 2a(1-a), choose any theta' in\n(2a(1-a), 2a^2), put b = (theta'-theta)/(1+theta'), replace the matrix R just defined by bI + (1-b)R, and use the mu and\nt* computed from theta'.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.witness_two",
+      "lean_statement_sha256": "56b4a44d53b93ff2d6b5c3e0cc19a2937d7495d15009e8e6c21c6de673a4ffd9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ShrinkageThresholdReentryUnderPositionL.Sanity.witness_two_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "informal_statement": "For n = 4 and c = 1/2: m = 1, r = 1/2, f = 2, Theta = 2 and the threshold is 2/3. For delta = 1/2, an explicit correlation matrix and mu = (1/3, 1, 0, 0), the optimal portfolios at t = 1/4, 3/8 and 1/2 are given exactly, and delta = 1/2 is not safe.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.four_asset_instance",
+      "lean_statement_sha256": "469800ee5c47fe70cde6a20fb704dff943eb43488f4e3cfdb42b3093e7d74113",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C12",
+      "informal_statement": "For n = 3 and c = 3/4 the threshold is 4/5. For delta = 3/4, an explicit correlation matrix and mu = (0, 12, -1), the optimal portfolios at t = 1/40, 1/20 and 3/40 are given exactly, and delta = 3/4 is not safe.",
+      "lean_theorem": "ShrinkageThresholdReentryUnderPositionL.three_asset_instance",
+      "lean_statement_sha256": "6924f87543464a0da5c866e16539729fdcf9b05a523d212ea82dcbe663ad14ef",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.Shrunk",
+      "kind": "nat_truncating_sub",
+      "justification": "The matrix coefficient 1−δ is real."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.Theta",
+      "kind": "division_operator",
+      "justification": "parameter_ranges gives r > 0. Thus r, 4r² and 2r² are positive. The guards use fixed nonzero denominators."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.Theta",
+      "kind": "nat_truncating_sub",
+      "justification": "The branch expressions subtract real values, in particular 2/r−4 and 1−r."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes",
+      "kind": "division_operator",
+      "justification": "The cap 1/2 uses the nonzero real numeral 2."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt",
+      "kind": "division_operator",
+      "justification": "Since n ≥ 3, the real quantity n−1 in the lower bound is at least two."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound uses (n : ℝ) − 1 with the cast inside the subtraction. No natural-number truncation occurs."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.four_asset_instance",
+      "kind": "division_operator",
+      "justification": "All coordinate and time fractions have fixed positive denominators. The proved value Θ = 2 gives 1+Θ = 3."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.large_limits",
+      "kind": "division_operator",
+      "justification": "The cap is strictly below one. The odds inequality is used only for δ < 1 and safety at one is a separate conjunct."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.large_limits",
+      "kind": "nat_truncating_sub",
+      "justification": "The dimension is cast before subtracting two. The remaining differences involve real c and δ."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+      "kind": "division_operator",
+      "justification": "The cap bound has n−1 ≥ 2. Positivity from theta_cases gives 1+Θ > 0 for the minimum."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+      "kind": "junk_value_api",
+      "justification": "Eventually 3/4 < c < 1. There hleast gives a member and a lower bound and IsLeast.csInf_eq identifies sInf with the attained minimum. No default infimum can affect this limit."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound uses (n : ℝ) − 1 with the cast inside the subtraction. No natural-number truncation occurs."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.numCapped",
+      "kind": "division_operator",
+      "justification": "limit_pos derives c > 0 from the lower bound. The real reciprocal is taken before the integer ceiling."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.numOther",
+      "kind": "nat_truncating_sub",
+      "justification": "Both n and numCapped are cast to real numbers before the two subtractions."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.obj",
+      "kind": "division_operator",
+      "justification": "The risk coefficient is the real half with denominator two."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.obj",
+      "kind": "nat_truncating_sub",
+      "justification": "Expected reward and quadratic cost are real, so a negative objective is retained."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.odds",
+      "kind": "division_operator",
+      "justification": "lt_threshold gives δ < 1 whenever the witnesses use odds. The main theorem handles full shrinkage directly."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCorr",
+      "kind": "division_operator",
+      "justification": "Distinct tail indices require f ≥ 2. At f = 1 the branch is unreachable, and the auxiliary oneSpread uses zero there with k = −1."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCorr",
+      "kind": "nat_truncating_sub",
+      "justification": "The tail differences f−1, 1−k² and the resulting signed entry are real."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCos",
+      "kind": "division_operator",
+      "justification": "The residual is positive by parameter_ranges, hence so is 2r."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCos",
+      "kind": "nat_truncating_sub",
+      "justification": "The numerator 2r−1 is real and may be negative."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneGain",
+      "kind": "division_operator",
+      "justification": "The W1 tail size f is at least one by parameter_ranges."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneGain",
+      "kind": "nat_truncating_sub",
+      "justification": "The differences 1−r, 1−k and the subtraction of θr/f all occur in the reals."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneReturns",
+      "kind": "division_operator",
+      "justification": "oneGain_eq gives η = (r/f)(Θ−θ) > 0. Adding θc > 0 makes the return denominator positive."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.oneTime",
+      "kind": "division_operator",
+      "justification": "Positive odds below the cutoff give 1+θ > 0."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.one_way_exit",
+      "kind": "division_operator",
+      "justification": "The real lower-bound denominator n−1 is at least two and theta_cases proves positivity of Θ, so 1+Θ is positive."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.one_way_exit",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound uses (n : ℝ) − 1 with the cast inside the subtraction. No natural-number truncation occurs."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.parameter_ranges",
+      "kind": "division_operator",
+      "justification": "The input bound n ≥ 3 suffices for n−1 > 0. The remaining half has constant denominator two."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.parameter_ranges",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound uses (n : ℝ) − 1 with the cast inside the subtraction. No natural-number truncation occurs."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold",
+      "kind": "division_operator",
+      "justification": "The cap and dimension give 1−c > 0 and n−1 > 0. C3 gives 1+Θ > 0. At δ = 1 the explicit disjunct settles safety independently of the totalized odds quotient."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold",
+      "kind": "nat_truncating_sub",
+      "justification": "The dimension is cast to ℝ before subtracting one or two. All differences involving c and δ are real."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.residual",
+      "kind": "shadows_library_name",
+      "justification": "The project namespace binds residual to 1 minus the real cast of numCapped times c in both the specification and solution. The packet uses that same declaration."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.theta_cases",
+      "kind": "division_operator",
+      "justification": "The real n−1 is positive and parameter_ranges gives r > 0, so the variable denominators r, 4r² and 2r² are positive."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.theta_cases",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound uses (n : ℝ) − 1 with the cast inside the subtraction. No natural-number truncation occurs."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.three_asset_instance",
+      "kind": "division_operator",
+      "justification": "All displayed rational constants have positive denominators. At c = 3/4 the first branch yields Θ = 4 and 1+Θ = 5."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.twoCorr",
+      "kind": "nat_truncating_sub",
+      "justification": "The entry 1−2a² is a signed real, for example −1/8 at c = 3/5."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.twoCos",
+      "kind": "division_operator",
+      "justification": "The W2 bound c < 2/3 implies 2(1−c) > 0."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.twoReturns",
+      "kind": "division_operator",
+      "justification": "The cap exceeds one half and a and the selected odds u are positive. Hence T = (2c−1)(1+a+u) > 0 in either branch."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.twoTime",
+      "kind": "division_operator",
+      "justification": "With u the original or auxiliary odds, u > 0 gives 1+u > 0."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.witness_one",
+      "kind": "division_operator",
+      "justification": "The bounds n ≥ 3 and Θ > 0 give n−1 > 0 and 1+Θ > 0. The strict cutoff implies δ < 1."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.witness_one",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound uses (n : ℝ) − 1 with the cast inside the subtraction. No natural-number truncation occurs."
+    },
+    {
+      "declaration": "ShrinkageThresholdReentryUnderPositionL.witness_two",
+      "kind": "division_operator",
+      "justification": "Θ = 2a² > 0, and θ′ > 2a(1−a) > 0 ensures the denominator of b is positive. The remaining fixed divisors are 2 and 3."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.IsOpt",
+      "discipline": "econ-finance",
+      "canonical_reference": "Harry Markowitz, Portfolio Selection, The Journal of Finance 7 (1952), 77–91, on expected return and variance. Stephen Boyd and Lieven Vandenberghe, Convex Optimization, Cambridge University Press (2004), §4.2, optimality for convex problems. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, maximizer w(t).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All feasible competitors enter the comparison. Positive definiteness and uniqueness are proved separately."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.obj",
+      "discipline": "econ-finance",
+      "canonical_reference": "Harry Markowitz, Portfolio Selection, The Journal of Finance 7 (1952), 77–91, on expected return and variance. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, objective for w(t).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The criterion uses t times the expected return minus half the quadratic risk. Its coefficients and normalization are specified here."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.Feas",
+      "discipline": "econ-finance",
+      "canonical_reference": "Weiran Wang and Canyi Lu, Projection onto the capped simplex, arXiv:1503.01002 (2015), §1, the capped simplex after rescaling. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, constraints on w(t).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Unit budget, long-only weights and the common inclusive cap describe precisely the specified feasible set. Scaling w by 1/c gives unit caps and sum 1/c."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.Shrunk",
+      "discipline": "econ-finance",
+      "canonical_reference": "Olivier Ledoit and Michael Wolf, A well-conditioned estimator for large-dimensional covariance matrices, Journal of Multivariate Analysis 88 (2004), 365–411, linear shrinkage toward a scaled identity. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, matrix S.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The average diagonal of R is one, so the identity is the scaled target. The coefficient δ is a parameter, with no statistical estimator assumed."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.IsCorr",
+      "discipline": "econ-finance",
+      "canonical_reference": "Nicholas J. Higham, Computing the Nearest Correlation Matrix—A Problem from Finance, IMA Journal of Numerical Analysis 22 (2002), 329–343, §1. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, correlation matrix.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Positive semidefiniteness includes real symmetry. Singular correlations are admitted and every diagonal entry is one."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.numOther",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, f.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Casting n and m before subtracting gives the real value of the number of remaining assets after setting aside the first and the m capped assets."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.numCapped",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, m.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The ceiling is integral. Subtracting one preserves the endpoint convention when the reciprocal is integral."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.residual",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, r.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the real leftover 1 − mc, which equals c at integral reciprocals."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.Theta",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, cases (a)–(c).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first guard takes precedence. Exhaustiveness and the value in every branch are proved in theta_cases."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.Safe",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Definitions, re-entry and safety.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The same R, μ and asset are used at three strictly ordered positive times. Excluding the positive, zero, positive pattern quantifies over all optimizers."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.heldTimes",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 4, exceptional pair.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership requires positive time and strict positivity of the chosen coordinate. Uniqueness identifies the existential optimizer."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.oneTime",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W1 time t*.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Dividing η+θc by 1+θ restores the original time."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.oneGain",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W1 gain η.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The displayed gain equals (r/f)(Θ−θ) in the W1 range."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.oneCos",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W1 parameter k.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The singleton tail has k = −1. Larger tails use the maximum of −1 and (2r−1)/(2r)."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.odds",
+      "discipline": "econ-finance",
+      "canonical_reference": "Alan Agresti, An Introduction to Categorical Data Analysis, 2nd ed., Wiley (2007), chapter 2, odds and odds ratios. Defined by this work as a change of variable for shrinkage. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, parts 3 and 5, shrinkage parameter θ.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The ratio is δ/(1−δ) for δ below one. The full-shrinkage endpoint is treated explicitly."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.oneReturns",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W1 returns μ.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Asset zero receives η/(η+θc), the next m assets receive one and the remaining assets zero."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.VanishesOnlyAt",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, common witness property.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "There is a zero at one positive time and strict positivity at every other positive time, with uniqueness from C1."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.oneCorr",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W1 matrix R.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Zero-based indices through m form the first block. The tail fraction only applies to two distinct tail indices."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.twoTime",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W2 time t*.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The time is T/(1+θ), with the auxiliary odds used in both places for the mixed construction."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.twoScale",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W2 scale T.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The rescaled time is (2c−1)(1+a+θ), positive throughout both applicable constructions."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.twoCos",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W2 parameter a.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "In this case r = 1−c and the coefficient c/(2r) lies strictly between one half and one."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.twoReturns",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W2 returns μ.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The vector is (η/T,1,0). Both numerator and denominator use the same selected odds."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.twoGain",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W2 gain η.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The value is (1−c)(2a²−θ), evaluated at the auxiliary odds when the matrix is mixed."
+    },
+    {
+      "decl": "ShrinkageThresholdReentryUnderPositionL.twoCorr",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Sharp shrinkage threshold for re-entry under a position limit, Theorem, part 5, W2 base matrix R.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The symmetric unit-diagonal matrix has upper entries a, 1−2a² and −a. The lower odds branch applies the stated extra shrinkage."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "shipped_source_files": 17
+}

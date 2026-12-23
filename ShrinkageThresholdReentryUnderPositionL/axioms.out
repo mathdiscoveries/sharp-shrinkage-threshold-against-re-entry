@@ -1,0 +1,365 @@
+'ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.parameter_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.theta_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.large_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.one_way_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.witness_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.witness_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.four_asset_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.three_asset_instance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.minHeld_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.entryGap_nonpos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsOpt.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsOptB.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.weight_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.weight_pos_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.continuous_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.minHeld_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.continuousOn_entryGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.piece_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.antitoneOn_of_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.affine_pos_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.fin_three_others' depends on axioms: [propext, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.sum_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOpt_iff_isOptB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isSymm_of_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.obj_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.grad_dot_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOptB_of_multiplier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOpt_of_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsOptB.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsOpt.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.FeasB.exists_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.FeasB.exists_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOptB_iff_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsOptB.grad_dot_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.continuous_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isCompact_feasB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.exists_isOptB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.exists_feasB_redCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.FeasB.feas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.FeasB.apply_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Feas.feasB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOptB_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOptB_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.existsUnique_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.FeasB.le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.continuous_isOptB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.one_way_exit_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.safe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.not_safe_of_isOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.numCapped_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.numCapped_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.residual_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.residual_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.numOther_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.numOther_three_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.theta_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.theta_three_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isCorr_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isCorr_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOpt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOpt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.not_safe_of_vanishesOnlyAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.not_safe_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.safe_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.lower_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.theta_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.threshold_le_iff_odds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.not_exceptional_of_large' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.limit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.numCapped_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.numOther_eq_one_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.residual_le_of_numOther' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.case_c_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.threshold_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.rescaled_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.rescaled_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.odds_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.one_add_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.lt_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOptB_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.vanishesOnlyAt_of_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.extrapolate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.mulVec_extrapolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.extrapolate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.gap_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.capped_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.entryGap_le_of_samePattern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.entryGap_antitoneOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.corr_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.corr_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.corr_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.mul_stepBound_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.mul_stepBound_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.mul_stepBound_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.stepBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.stepBound_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.step_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.step_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.capped_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.step_three_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.theta_eq_stepBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.step_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsPiece.sum_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsPiece.sum_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsPiece.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsPiece.chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsPiece.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.IsPiece.slope_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.blk_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.sum_blk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.sum_blk_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneCos_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneSpread_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneSpread_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneCorr_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneCorr_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneCorr_isCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneCorr_mulVec_blk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.grad_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOptB_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.oneGain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.twoCos_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.theta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.twoCorr_isCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.grad_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.isOptB_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.vanishes_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_shrunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.shrunk_isCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.isCorr_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.isCorr_fails_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.isCorr_fails_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.isCorr_fails_symmetry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.shrunk_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.shrunk_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.feas_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.feas_fails_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.feas_fails_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.feas_fails_short' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.obj_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.obj_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.isOpt_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.isOpt_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.safe_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.safe_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.isOpt_uncorrelated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.heldTimes_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.heldTimes_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.vanishesOnlyAt_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.vanishesOnlyAt_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.numCapped_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.numCapped_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.residual_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.residual_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.numOther_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.numOther_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.numCapped_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.numCapped_three_fifths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.theta_holds_case_a' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.theta_holds_case_a'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.theta_holds_case_b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.theta_holds_case_c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.theta_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.odds_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.odds_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneCos_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneCos_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneCorr_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneCorr_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneGain_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneGain_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneReturns_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneReturns_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneTime_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.oneTime_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.witness_one_four_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoCos_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoCos_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoCorr_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoCorr_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoGain_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoGain_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoScale_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoScale_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoReturns_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoReturns_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoTime_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.twoTime_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.existsUnique_isOpt_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.parameter_ranges_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.theta_cases_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.reentry_shrinkage_threshold_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.reentry_shrinkage_threshold_large_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.large_limits_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.least_safe_shrinkage_nonvacuous' does not depend on any axioms
+'ShrinkageThresholdReentryUnderPositionL.Sanity.one_way_exit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.exceptional_heldTimes_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.witness_one_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.witness_two_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShrinkageThresholdReentryUnderPositionL.Sanity.witness_two_remaining_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

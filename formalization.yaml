@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The sharp amount of correlation shrinkage that prevents re-entry under a common position limit"
+  description: "As risk appetite t > 0 grows, a mean-variance portfolio may drop an asset and buy it back later (re-entry). For n >= 3 equal-volatility assets, w(t) maximizes t mu'w - (1/2) w'Sw over weights with sum 1 and 0 <= w_j <= c, where 1/(n-1) <= c < 1, S = delta I + (1-delta) R, 0 < delta <= 1 and R is a correlation matrix. Call delta safe if no asset re-enters for any R and any mu. For (n, c) different from (3, 1/2), delta is safe if and only if delta >= Theta/(1+Theta), with the explicit Theta(n, c) > 0 given in theta_cases. For (n, c) = (3, 1/2) every delta in (0, 1] is safe. For 3/4 <= c < 1, delta is safe if and only if delta = 1 or delta/(1-delta) >= (n-2)(4c-2)/(1-c). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["q-fin.PM", "math.OC"]
+  msc2020: ["91G10", "90C20", "90C31"]
+
+sources:
+  - title: "The sharp amount of correlation shrinkage that prevents re-entry under a common position limit"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry"
+    type: paper
+    location: "https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Monotonicity in Quadratically Regularized Linear Programs"
+    authors:
+      - "Alberto González-Sanz"
+      - "Marcel Nutz"
+      - "Andrés Riveros Valdevenito"
+    id: "https://arxiv.org/abs/2408.07871"
+    type: paper
+    location: "Theorem 3.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "For one fixed polytope, characterizes when the solution path never leaves a face it has reached. This gives a sufficient test for one fixed covariance matrix, and much of the sufficiency half of the present theorem follows from it. It has no uniform bound over all correlation matrices, no constants that depend on the position limit and no exceptional pair."
+  - title: "Forward stagewise regression and the monotone lasso"
+    authors:
+      - "Trevor Hastie"
+      - "Jonathan Taylor"
+      - "Robert Tibshirani"
+      - "Guenther Walther"
+    id: "https://arxiv.org/abs/0705.0269"
+    type: paper
+    location: "Equation (36)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Tests when every lasso path has monotone coefficients, through diagonal dominance of signed inverse Gram matrices. It has neither the budget constraint nor the common upper limit."
+  - title: "The Critical Line Algorithm and the Constrained LASSO: One Curve, Two Literatures"
+    authors:
+      - "Thomas Schmelzer"
+      - "Trevor Hastie"
+    id: "https://arxiv.org/abs/2609.25704"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Shows that a mean-variance program with a gross-exposure constraint and the constrained lasso trace the same piecewise linear curve."
+  - title: "cvxcla: an operator-based critical line algorithm for the exact mean-variance frontier"
+    authors:
+      - "Thomas Schmelzer"
+    id: "https://arxiv.org/abs/2612.22982"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Computes a single mean-variance frontier exactly by the critical line algorithm."
+  - title: "cvxcla"
+    authors:
+      - "Thomas Schmelzer"
+    id: "https://doi.org/10.5281/zenodo.22209208"
+    type: other
+    location: "Software description"
+    relationship: background
+    author_endorsement: n/a
+    note: "Software that computes the entire efficient frontier of one portfolio problem as a finite list of turning points. Only its description was read."
+  - title: "Further Results on Multiparametric Quadratic Programming"
+    authors:
+      - "Petter Tøndel"
+      - "Tor Arne Johansen"
+      - "Alberto Bemporad"
+    id: "https://doi.org/10.1109/CDC.2003.1273111"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Concerns the computation of parametric quadratic programs and the handling of degeneracy."
+  - title: "The Efficient Frontier from a LASSO Solver"
+    authors: ["Thomas Schmelzer"]
+    id: "https://arxiv.org/abs/2609.37108"
+    type: paper
+    location: "Equation (3)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Numerical checks of the long-only normalization."
+  - title: "Support monotonicity for quadratically regularized optimal transport"
+    authors: ["Johannes Wiesel", "Xingyu Xu"]
+    id: "https://arxiv.org/abs/2611.30214"
+    type: paper
+    location: "Theorem 1.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Interior support inclusion for smooth transport problems."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "ShrinkageThresholdReentryUnderPositionL"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "ShrinkageThresholdReentryUnderPositionL/Verify.lean"
+  sanity_file: "ShrinkageThresholdReentryUnderPositionL/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 12
+  exact_claims: 12
+  total_claims: 12
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 12 compared statements, under the hypotheses stated in each: the threshold for n >= 3 and 1/(n-1) <= c < 1, the exceptional pair (3, 1/2), the range 3/4 <= c < 1, one-way exit, both explicit witnesses, two numerical instances and three preliminary facts. No external result is assumed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the listed declarations."
+      prompting_notes: "One AI system wrote the formal statements and the proofs from the written proof."
+  spend_usd: "not tracked"
+  notes: "Model names are omitted from anonymized review copies. The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The Lean 4 kernel checked the implementation library, and Verify.lean reports the axioms. Challenge.lean contains specification placeholders for the Palomar Comparator."
+
+fidelity:
+  divergences: "Assets are indexed from 0, so the first asset has index 0. Optimal portfolios are maximizers of the objective, and existsUnique_isOpt shows that there is exactly one. The limit as c tends to 1 is stated for the infimum of the set of safe delta in (0, 1]."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ShrinkageThresholdReentryUnderPositionL"
+  theorems:
+    - name: "existsUnique_isOpt"
+      informal: "For n >= 3, real c >= 1/(n-1), 0 < delta <= 1, a correlation matrix R, any mu in R^n and any real t, the matrix S = delta I + (1-delta) R is positive definite and exactly one w maximizes t mu'w - (1/2) w'Sw over the w with sum 1 and 0 <= w_j <= c."
+    - name: "parameter_ranges"
+      informal: "For n >= 3 and 1/(n-1) <= c < 1, the numbers m = ceil(1/c) - 1, r = 1 - mc and f = n - 1 - m satisfy m >= 1, 0 < r <= c, r <= 1/2 and f >= 1."
+    - name: "theta_cases"
+      informal: "For n >= 3 and 1/(n-1) <= c < 1, Theta > 0. At least one of the cases (a) r <= 1/4, or f = 1 and r <= 1/3; (b) f >= 2 and r > 1/4; (c) f = 1 and r > 1/3 holds. Theta is f(2/r - 4) in (a), f/(4r^2) in (b) and (1-r)^2/(2r^2) in (c). Case (c) forces n = 3 and 1/2 <= c < 2/3."
+    - name: "reentry_shrinkage_threshold"
+      informal: "For n >= 3 and 1/(n-1) <= c < 1 and 0 < delta <= 1: if (n, c) is not (3, 1/2), delta is safe if and only if delta >= Theta/(1+Theta); if (n, c) = (3, 1/2), delta is safe; if c >= 3/4, delta is safe if and only if delta = 1 or delta/(1-delta) >= (n-2)(4c-2)/(1-c)."
+    - name: "large_limits"
+      informal: "For n >= 3 and 3/4 <= c < 1, Theta = (n-2)(4c-2)/(1-c), delta = 1 is safe, and for 0 < delta < 1, delta is safe if and only if delta/(1-delta) >= (n-2)(4c-2)/(1-c)."
+    - name: "least_safe_shrinkage"
+      informal: "For n >= 3: if 1/(n-1) <= c < 1 and (n, c) is not (3, 1/2), Theta/(1+Theta) is the least safe delta in (0, 1]. For fixed n the infimum of the safe delta in (0, 1] tends to 1 as c tends to 1 from below."
+    - name: "one_way_exit"
+      informal: "For n >= 3 and 1/(n-1) <= c < 1, (n, c) not (3, 1/2), Theta/(1+Theta) <= delta <= 1, a correlation matrix R, any mu and any asset i: if the optimal weight of asset i is 0 at some t0 > 0, it is 0 at every t >= t0."
+    - name: "exceptional_heldTimes"
+      informal: "For (n, c) = (3, 1/2), 0 < delta <= 1, a correlation matrix R, any mu and any asset i, the set of t > 0 at which the optimal weight of asset i is positive is empty, or (0, b) with b > 0, or (a, infinity) with a >= 0."
+    - name: "witness_one"
+      informal: "For n >= 3 and 1/(n-1) <= c < 1, not both f = 1 and r > 1/3, and 0 < delta < Theta/(1+Theta), the explicit matrix W1 is a correlation matrix. With the explicit returns for theta = delta/(1-delta), the optimal weight of the first asset is 0 at an explicit t* > 0 and positive at every other t > 0."
+    - name: "witness_two"
+      informal: "For n = 3, 1/2 < c < 2/3, a = c/(2(1-c)), 0 < delta < Theta/(1+Theta) and theta = delta/(1-delta): 1/2 < a < 1, Theta = 2a^2 and 2a(1-a) < 2a^2. If theta > 2a(1-a), the explicit matrix W2 is a correlation matrix, and with the explicit returns for theta the optimal weight of the first asset is 0 at an explicit t* > 0 and positive at every other t > 0. If theta <= 2a(1-a), then for every theta' with 2a(1-a) < theta' < 2a^2 and b = (theta'-theta)/(1+theta') the same holds for the correlation matrix bI + (1-b)W2, with the returns and t* computed from theta'."
+    - name: "four_asset_instance"
+      informal: "For n = 4 and c = 1/2: m = 1, r = 1/2, f = 2, Theta = 2 and the threshold is 2/3. For delta = 1/2, an explicit correlation matrix and mu = (1/3, 1, 0, 0), the optimal portfolios at t = 1/4, 3/8 and 1/2 are given exactly, and delta = 1/2 is not safe."
+    - name: "three_asset_instance"
+      informal: "For n = 3 and c = 3/4 the threshold is 4/5. For delta = 3/4, an explicit correlation matrix and mu = (0, 12, -1), the optimal portfolios at t = 1/40, 1/20 and 3/40 are given exactly, and delta = 3/4 is not safe."

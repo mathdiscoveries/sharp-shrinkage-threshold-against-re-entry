@@ -1,0 +1,254 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "cb98cc13168245e210c58595d4649f698cd7ac0268922840e256d874255cffec",
+    "lake-manifest.json": "298db77c2c5708a3273a6c20ffd94d2a389222df008b60d1ca300b249e6cf49e",
+    "lakefile.toml": "3ea19804daf87080c617e3b9ef0769564e4294374d2396236c6962f475407ab9",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "2a7ac642479c1fae08907d6f10e16e5eecddcf05c875ed2c3b3170caad29f72f",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.Theta",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.four_asset_instance",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.large_limits",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.numCapped",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.obj",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.odds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCorr",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.oneCos",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.oneGain",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.oneReturns",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.oneTime",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.one_way_exit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.parameter_ranges",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.residual",
+        "details": [
+          "residual"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.theta_cases",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.three_asset_instance",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.twoCos",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.twoReturns",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.twoTime",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.witness_one",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ShrinkageThresholdReentryUnderPositionL.witness_two",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes": "∃ (δ : ℝ) (_ : 0 < δ) (_ : δ ≤ 1) (R : Matrix (Fin 3) (Fin 3) ℝ) (_ : ShrinkageThresholdReentryUnderPositionL.IsCorr R) (μ : Fin 3 → ℝ) (i : Fin 3), True",
+      "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt": "∃ (n : ℕ) (_ : 3 ≤ n) (c : ℝ) (_ : 1 / (↑n - 1) ≤ c) (δ : ℝ) (_ : 0 < δ) (_ : δ ≤ 1) (R : Matrix (Fin n) (Fin n) ℝ) (_ : ShrinkageThresholdReentryUnderPositionL.IsCorr R) (μ : Fin n → ℝ) (t : ℝ), True",
+      "ShrinkageThresholdReentryUnderPositionL.four_asset_instance": "True",
+      "ShrinkageThresholdReentryUnderPositionL.large_limits": "∃ (n : ℕ) (_ : 3 ≤ n) (c : ℝ) (_ : 3 / 4 ≤ c) (_ : c < 1), True",
+      "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage": "∃ (n : ℕ) (_ : 3 ≤ n), True",
+      "ShrinkageThresholdReentryUnderPositionL.one_way_exit": "∃ (n : ℕ) (_ : 3 ≤ n) (c : ℝ) (_ : 1 / (↑n - 1) ≤ c) (_ : c < 1) (_ : ¬(n = 3 ∧ c = 1 / 2)) (δ : ℝ) (_ : ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c) ≤ δ) (_ : δ ≤ 1) (R : Matrix (Fin n) (Fin n) ℝ) (_ : ShrinkageThresholdReentryUnderPositionL.IsCorr R) (μ : Fin n → ℝ) (i : Fin n) (t₀ : ℝ) (t : ℝ) (_ : 0 < t₀) (_ : t₀ ≤ t) (w₀ : Fin n → ℝ) (w : Fin n → ℝ) (_ : ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t₀ w₀) (_ : ShrinkageThresholdReentryUnderPositionL.IsOpt c (ShrinkageThresholdReentryUnderPositionL.Shrunk δ R) μ t w) (_ : w₀ i = 0), True",
+      "ShrinkageThresholdReentryUnderPositionL.parameter_ranges": "∃ (n : ℕ) (_ : 3 ≤ n) (c : ℝ) (_ : 1 / (↑n - 1) ≤ c) (_ : c < 1), True",
+      "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold": "∃ (n : ℕ) (_ : 3 ≤ n) (c : ℝ) (_ : 1 / (↑n - 1) ≤ c) (_ : c < 1) (δ : ℝ) (_ : 0 < δ) (_ : δ ≤ 1), True",
+      "ShrinkageThresholdReentryUnderPositionL.theta_cases": "∃ (n : ℕ) (_ : 3 ≤ n) (c : ℝ) (_ : 1 / (↑n - 1) ≤ c) (_ : c < 1), True",
+      "ShrinkageThresholdReentryUnderPositionL.three_asset_instance": "True",
+      "ShrinkageThresholdReentryUnderPositionL.witness_one": "∃ (n : ℕ) (_ : 3 ≤ n) (c : ℝ) (_ : 1 / (↑n - 1) ≤ c) (_ : c < 1) (_ : ¬(ShrinkageThresholdReentryUnderPositionL.numOther n c = 1 ∧ 1 / 3 < ShrinkageThresholdReentryUnderPositionL.residual c)) (δ : ℝ) (_ : 0 < δ) (_ : δ < ShrinkageThresholdReentryUnderPositionL.Theta n c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta n c)), True",
+      "ShrinkageThresholdReentryUnderPositionL.witness_two": "∃ (c : ℝ) (_ : 1 / 2 < c) (_ : c < 2 / 3) (δ : ℝ) (_ : 0 < δ) (_ : δ < ShrinkageThresholdReentryUnderPositionL.Theta 3 c / (1 + ShrinkageThresholdReentryUnderPositionL.Theta 3 c)), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes": "3a57a724d20f1a75bc9884da1c78c0de5289af8be90750e4697624bd386ee830",
+      "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt": "ef89f43927e0459415978cc6ed330e16b386f3d97f3aafbd393fa6db30a97605",
+      "ShrinkageThresholdReentryUnderPositionL.four_asset_instance": "469800ee5c47fe70cde6a20fb704dff943eb43488f4e3cfdb42b3093e7d74113",
+      "ShrinkageThresholdReentryUnderPositionL.large_limits": "210be17c1dec3cad12ea2fc5237659f9cd06a53cf2f1eddd47140fd9e0f06869",
+      "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage": "c834639c138769501f5556a27c59a0ca2d447a34f62b2f382ac79d129e347ee9",
+      "ShrinkageThresholdReentryUnderPositionL.one_way_exit": "c9b789883c4532f998ef19ca97c6d11749d71d2f2afff90773c5ca9e515cf268",
+      "ShrinkageThresholdReentryUnderPositionL.parameter_ranges": "e80eb9408525f3c9772aab48ff67c907b2f0ed2b50df2d9adb655b2f935fc4f5",
+      "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold": "c488a56cb5b29a6ef21bfa50a220bfbc37fb116ba38670d1dd626d89d1df4eaa",
+      "ShrinkageThresholdReentryUnderPositionL.theta_cases": "8ff03c9c380a9d31b730bfdcbae39cb66a41a5e13c85abb56e0fb8d3db4f2c03",
+      "ShrinkageThresholdReentryUnderPositionL.three_asset_instance": "6924f87543464a0da5c866e16539729fdcf9b05a523d212ea82dcbe663ad14ef",
+      "ShrinkageThresholdReentryUnderPositionL.witness_one": "6c679f777f24c139eeb8f700affe28b290c379f71e27ab4dfa4561a58d2fc944",
+      "ShrinkageThresholdReentryUnderPositionL.witness_two": "56b4a44d53b93ff2d6b5c3e0cc19a2937d7495d15009e8e6c21c6de673a4ffd9"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ShrinkageThresholdReentryUnderPositionL"
+}

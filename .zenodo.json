@@ -1,0 +1,77 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "The sharp amount of correlation shrinkage that prevents re-entry under a common position limit",
+  "description": "A mean-variance portfolio may drop an asset as risk appetite t > 0 grows and buy it back later (re-entry). There are n >= 3 assets of equal volatility with correlation matrix R and expected returns mu. The portfolio w(t) maximizes t mu'w - (1/2) w'Sw over weights with sum 1 and 0 <= w_j <= c, where 1/(n-1) <= c < 1 and S = delta I + (1-delta) R with 0 < delta <= 1. Call delta safe for (n, c) if for every correlation matrix R and every mu there are no times 0 < t1 < t2 < t3 at which the same asset has positive, zero and positive weight respectively. Put m = ceil(1/c) - 1, r = 1 - mc and f = n - 1 - m. Let Theta be f(2/r - 4) if r <= 1/4 or if f = 1 and r <= 1/3, f/(4r^2) if f >= 2 and r > 1/4, and (1-r)^2/(2r^2) if f = 1 and r > 1/3. For (n, c) different from (3, 1/2), delta is safe if and only if delta >= Theta/(1+Theta). For (n, c) = (3, 1/2) every delta in (0, 1] is safe. For 3/4 <= c < 1, delta is safe if and only if delta = 1 or delta/(1-delta) >= (n-2)(4c-2)/(1-c). Explicit correlation matrices and returns show re-entry below the threshold. The threshold is a worst case over all R and mu, so a particular R may need less shrinkage. Unequal volatilities, unequal limits and other shrinkage targets are not covered. Lean proves 12 of 12 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "mean-variance portfolio",
+    "covariance shrinkage",
+    "position limits",
+    "parametric quadratic programming",
+    "critical line algorithm",
+    "q-fin.PM",
+    "math.OC",
+    "MSC 2020: 91G10",
+    "MSC 2020: 90C20",
+    "MSC 2020: 90C31"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2408.07871",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:0705.0269",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2609.25704",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.22982",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.22209208",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/CDC.2003.1273111",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2609.37108",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.30214",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShrinkageThresholdReentryUnderPositionL.existsUnique_isOpt",
+    "ShrinkageThresholdReentryUnderPositionL.parameter_ranges",
+    "ShrinkageThresholdReentryUnderPositionL.theta_cases",
+    "ShrinkageThresholdReentryUnderPositionL.reentry_shrinkage_threshold",
+    "ShrinkageThresholdReentryUnderPositionL.large_limits",
+    "ShrinkageThresholdReentryUnderPositionL.least_safe_shrinkage",
+    "ShrinkageThresholdReentryUnderPositionL.one_way_exit",
+    "ShrinkageThresholdReentryUnderPositionL.exceptional_heldTimes",
+    "ShrinkageThresholdReentryUnderPositionL.witness_one",
+    "ShrinkageThresholdReentryUnderPositionL.witness_two",
+    "ShrinkageThresholdReentryUnderPositionL.four_asset_instance",
+    "ShrinkageThresholdReentryUnderPositionL.three_asset_instance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
