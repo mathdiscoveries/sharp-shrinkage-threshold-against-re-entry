@@ -18,12 +18,12 @@ sources:
   - title: "The sharp amount of correlation shrinkage that prevents re-entry under a common position limit"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry"
+    id: "https://doi.org/10.5281/zenodo.25586883"
     type: paper
-    location: "https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry"
+    location: "https://doi.org/10.5281/zenodo.25586883"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion paper. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion paper. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry."
   - title: "Monotonicity in Quadratically Regularized Linear Programs"
     authors:
       - "Alberto González-Sanz"

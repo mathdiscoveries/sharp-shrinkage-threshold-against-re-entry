@@ -28,6 +28,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25586883",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/sharp-shrinkage-threshold-against-re-entry",
       "relation": "isSupplementTo",
       "scheme": "url"
