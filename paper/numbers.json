@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "exchange_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exchange_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exchange_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exchange_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exchange_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exchange_6",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "portfolios": {
+      "auxiliary": false,
+      "key": "portfolios",
+      "note": "Exact portfolio checks",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    }
+  }
+}
